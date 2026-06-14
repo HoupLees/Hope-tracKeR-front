@@ -1,0 +1,24 @@
+{
+  "name": "vite-preact-starter",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5.4.0",
+    "axios": "^1.17.0",
+    "date-fns": "^4.4.0",
+    "preact": "^10.29.2",
+    "react-hook-form": "^7.79.0",
+    "react-router-dom": "^7.17.0",
+    "yup": "^1.7.1"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.5",
+    "vite": "^8.0.16"
+  }
+}
