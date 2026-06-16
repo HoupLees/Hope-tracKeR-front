@@ -1,14 +1,17 @@
 // src/pages/EquipmentList.jsx
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, Fragment } from 'react'  // Добавьте Fragment
 import { api } from '../services/api'
 import RepairForm from '../components/repair/RepairForm'
 import AddEquipmentForm from '../components/equipment/AddEquipmentForm'
+import MovementForm from '../components/movement/MovementForm'
 
 const EquipmentList = () => {
   const [items, setItems] = useState([])
   const [selectedItem, setSelectedItem] = useState(null)
   const [showRepairForm, setShowRepairForm] = useState(false)
   const [showAddForm, setShowAddForm] = useState(false)
+  const [showMovementForm, setShowMovementForm] = useState(false)
+  const [selectedItemForMovement, setSelectedItemForMovement] = useState(null)
   const [filter, setFilter] = useState({ status: '', category: '', brand: '' })
   const [categories, setCategories] = useState([])
   const [brands, setBrands] = useState([])
@@ -19,10 +22,14 @@ const EquipmentList = () => {
   }, [])
 
   const loadData = () => {
-    const itemsWithDetails = api.getItemsWithDetails()
-    setItems(itemsWithDetails)
-    setCategories(api.getAll('CATEGORIES'))
-    setBrands(api.getAll('BRANDS'))
+    try {
+      const itemsWithDetails = api.getItemsWithDetails()
+      setItems(itemsWithDetails || [])
+      setCategories(api.getAll('CATEGORIES') || [])
+      setBrands(api.getAll('BRANDS') || [])
+    } catch (error) {
+      console.error('Ошибка загрузки данных:', error)
+    }
   }
 
   const getStatusText = (status) => {
@@ -55,6 +62,11 @@ const EquipmentList = () => {
   const handleRepair = (item) => {
     setSelectedItem(item)
     setShowRepairForm(true)
+  }
+
+  const handleMovement = (item) => {
+    setSelectedItemForMovement(item)
+    setShowMovementForm(true)
   }
 
   const getAgeText = (age) => {
@@ -126,7 +138,7 @@ const EquipmentList = () => {
         </div>
       </div>
 
-      {/* Статистика по текущему списку */}
+      {/* Статистика */}
       <div style={{ 
         display: 'grid', 
         gridTemplateColumns: 'repeat(4, 1fr)', 
@@ -175,7 +187,7 @@ const EquipmentList = () => {
             </thead>
             <tbody>
               {filteredItems.map(item => (
-                <React.Fragment key={item.id}>
+                <Fragment key={item.id}>
                   <tr style={{ borderBottom: '1px solid #f0f0f0', cursor: 'pointer' }}>
                     <td style={{ padding: '12px' }} onClick={() => setShowDetails(showDetails === item.id ? null : item.id)}>
                       🔍 {item.serial_id}
@@ -229,13 +241,16 @@ const EquipmentList = () => {
                       <button 
                         className="btn" 
                         style={{ background: '#1890ff', color: 'white' }}
-                        onClick={(e) => e.stopPropagation()}
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          handleMovement(item)
+                        }}
                       >
                         Переместить
                       </button>
-                     </td>
-                   </tr>
-                   {showDetails === item.id && (
+                    </td>
+                  </tr>
+                  {showDetails === item.id && (
                     <tr style={{ background: '#fafafa' }}>
                       <td colSpan="8" style={{ padding: '16px' }}>
                         <div style={{ borderTop: '1px solid #e8e8e8', paddingTop: '12px' }}>
@@ -257,13 +272,13 @@ const EquipmentList = () => {
                             )}
                           </div>
                         </div>
-                      </td>
-                    </tr>
-                   )}
-                 </React.Fragment>
+                       </td>
+                     </tr>
+                  )}
+                </Fragment>
               ))}
             </tbody>
-           </table>
+          </table>
         </div>
       </div>
 
@@ -285,6 +300,21 @@ const EquipmentList = () => {
           onSuccess={() => {
             loadData()
             setShowRepairForm(false)
+          }}
+        />
+      )}
+
+      {showMovementForm && selectedItemForMovement && (
+        <MovementForm
+          item={selectedItemForMovement}
+          onClose={() => {
+            setShowMovementForm(false)
+            setSelectedItemForMovement(null)
+          }}
+          onSuccess={() => {
+            loadData()
+            setShowMovementForm(false)
+            setSelectedItemForMovement(null)
           }}
         />
       )}

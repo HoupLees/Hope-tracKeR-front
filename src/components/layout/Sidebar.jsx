@@ -9,6 +9,8 @@ const Sidebar = () => {
   const menuItems = [
     { icon: '📊', label: 'Дашборд', path: '/' },
     { icon: '📦', label: 'Управление техникой', path: '/equipment' },
+    { icon: '🖱️', label: 'Расходники', path: '/consumables' },
+    { icon: '🖨️', label: 'Картриджи', path: '/cartridges' },
     { icon: '📍', label: 'Адресное хранение', path: '/addresses' },
     { icon: '🔄', label: 'Перемещения', path: '/movements' },
     { icon: '🔧', label: 'Ремонт', path: '/repairs' },
