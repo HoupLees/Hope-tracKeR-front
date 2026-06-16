@@ -1,6 +1,7 @@
 // src/pages/EquipmentList.jsx
 import React, { useState, useEffect, Fragment } from 'react'  // Добавьте Fragment
 import { api } from '../services/api'
+import { getAllBrands } from '../services/BrandService'
 import RepairForm from '../components/repair/RepairForm'
 import AddEquipmentForm from '../components/equipment/AddEquipmentForm'
 import MovementForm from '../components/movement/MovementForm'
